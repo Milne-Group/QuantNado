@@ -1,12 +1,12 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12, <3.14"
 resolution-markers = [
     "python_full_version >= '3.13' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version >= '3.13' and sys_platform == 'emscripten'",
-    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version >= '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
@@ -176,17 +176,17 @@ wheels = [
 
 [[package]]
 name = "bamnado"
-version = "0.6.1"
+version = "0.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d7/8c/09c1d940979f3dcd645f9b570ab9f2d943e46c0df39b7c7639cbeede6c12/bamnado-0.6.1.tar.gz", hash = "sha256:99b4a87ba749a2d60a9a3883d033d036e06ee843ca0a8bb03aabd709e2926406", size = 104166, upload-time = "2026-05-05T17:37:58.404Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/55/69/99802c32c66d7bb62ce708f82e230fc94496a7b16e33afa59c1fe928f61d/bamnado-0.9.0.tar.gz", hash = "sha256:ca48412759c5d7f186698575a4203ffdc07290653afcd0f461a328181313d467", size = 138870, upload-time = "2026-08-12T16:50:08.814Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/30/fd/41b82b63b3d34f9dd31357a7028134c1f968d002656dc78b1b1d10c5daab/bamnado-0.6.1-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:7ae67011dc808b2ff2ecb4335b45265420fa489b8c5a2506dcae0c3f310835ba", size = 744117, upload-time = "2026-05-05T17:38:02.477Z" },
-    { url = "https://files.pythonhosted.org/packages/b0/b8/f2540e56d89070803e0a8794964a6268b0c5a9d45f26f8bb50595b20becd/bamnado-0.6.1-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:f1fddeef78e771894b48955dde46442ada928f369e47d6c8e646b64d74a400c7", size = 704008, upload-time = "2026-05-05T17:37:59.707Z" },
-    { url = "https://files.pythonhosted.org/packages/0f/89/155d9082294854f7107d120ca297cf87fcba0f03cb8c1ee4e831e2e08928/bamnado-0.6.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:e7f197826a741f0e01fae59c725c262095a9607a2b5bffae0fd242018d4ebe74", size = 2285626, upload-time = "2026-05-05T17:38:01.24Z" },
-    { url = "https://files.pythonhosted.org/packages/9c/ef/7ad138c9912dd6eb401864cf3000043fb29201ef409b03fa7bc538477696/bamnado-0.6.1-cp310-abi3-win_amd64.whl", hash = "sha256:bb119724bf558bdfa84bfe9e0b2ae8a069fcba1e75075a3e9e9923cbf9b11df1", size = 894760, upload-time = "2026-05-05T17:37:56.936Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/95/37f2d78c28ae99385eaacdc141bfc9384ce7ca56a2f2f00dbb9e86cce99c/bamnado-0.9.0-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:ae8f146e2b7311235dac6c16bc38049e3f49c96ec2a79bd23e74c6bb204e7c44", size = 17988982, upload-time = "2026-08-12T16:50:00.786Z" },
+    { url = "https://files.pythonhosted.org/packages/14/69/1e7ad41970a739ba33669fd0716be977cbaa490b6cbdb2f47f751559ffd5/bamnado-0.9.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:56b90b1eff514e1892156fa88a6884cbaad8cbbe137f0e2552f8a7681f9d1952", size = 17363512, upload-time = "2026-08-12T16:50:03.575Z" },
+    { url = "https://files.pythonhosted.org/packages/39/e7/d74be18265eac354a5429b2d8cf49c406c0b79f81258bc929fb7ade569ed/bamnado-0.9.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:5422267afd817b906457cf23e0afd907832a8492215b8108680c1c3b90caa70c", size = 19011776, upload-time = "2026-08-12T16:49:57.719Z" },
+    { url = "https://files.pythonhosted.org/packages/62/9c/97860e71921071038d0f94be3afae670a351465a92a5690eadef25622889/bamnado-0.9.0-cp310-abi3-win_amd64.whl", hash = "sha256:9317535eec97d20d192e3d8f68aa78d9fc824df609350d3746b23374581bb9cf", size = 17625213, upload-time = "2026-08-12T16:50:06.645Z" },
 ]
 
 [[package]]
@@ -446,7 +446,7 @@ name = "cuda-bindings"
 version = "13.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-pathfinder", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "cuda-pathfinder" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/52/c8/b2589d68acf7e3d63e2be330b84bc25712e97ed799affbca7edd7eae25d6/cuda_bindings-13.2.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e865447abfb83d6a98ad5130ed3c70b1fc295ae3eeee39fd07b4ddb0671b6788", size = 5722404, upload-time = "2026-03-11T00:12:44.041Z" },
@@ -473,37 +473,37 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cublas" },
 ]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cuda-runtime" },
 ]
 cufft = [
-    { name = "nvidia-cufft", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cufft" },
 ]
 cufile = [
-    { name = "nvidia-cufile", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cufile" },
 ]
 cupti = [
-    { name = "nvidia-cuda-cupti", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cuda-cupti" },
 ]
 curand = [
-    { name = "nvidia-curand", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-curand" },
 ]
 cusolver = [
-    { name = "nvidia-cusolver", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cusolver" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cusparse" },
 ]
 nvjitlink = [
-    { name = "nvidia-nvjitlink", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-nvjitlink" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cuda-nvrtc" },
 ]
 nvtx = [
-    { name = "nvidia-nvtx", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-nvtx" },
 ]
 
 [[package]]
@@ -1916,7 +1916,7 @@ name = "nvidia-cudnn-cu13"
 version = "9.19.0.56"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "nvidia-cublas" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f1/84/26025437c1e6b61a707442184fa0c03d083b661adf3a3eecfd6d21677740/nvidia_cudnn_cu13-9.19.0.56-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:6ed29ffaee1176c612daf442e4dd6cfeb6a0caa43ddcbeb59da94953030b1be4", size = 433781201, upload-time = "2026-02-03T20:40:53.805Z" },
@@ -1928,7 +1928,7 @@ name = "nvidia-cufft"
 version = "12.0.0.61"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "nvidia-nvjitlink" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8b/ae/f417a75c0259e85c1d2f83ca4e960289a5f814ed0cea74d18c353d3e989d/nvidia_cufft-12.0.0.61-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:2708c852ef8cd89d1d2068bdbece0aa188813a0c934db3779b9b1faa8442e5f5", size = 214053554, upload-time = "2025-09-04T08:31:38.196Z" },
@@ -1958,9 +1958,9 @@ name = "nvidia-cusolver"
 version = "12.0.4.66"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
-    { name = "nvidia-cusparse", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
-    { name = "nvidia-nvjitlink", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "nvidia-cublas" },
+    { name = "nvidia-cusparse" },
+    { name = "nvidia-nvjitlink" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c8/c3/b30c9e935fc01e3da443ec0116ed1b2a009bb867f5324d3f2d7e533e776b/nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:02c2457eaa9e39de20f880f4bd8820e6a1cfb9f9a34f820eb12a155aa5bc92d2", size = 223467760, upload-time = "2025-09-04T08:33:04.222Z" },
@@ -1972,7 +1972,7 @@ name = "nvidia-cusparse"
 version = "12.6.3.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "nvidia-nvjitlink" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f8/94/5c26f33738ae35276672f12615a64bd008ed5be6d1ebcb23579285d960a9/nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:80bcc4662f23f1054ee334a15c72b8940402975e0eab63178fc7e670aa59472c", size = 162155568, upload-time = "2025-09-04T08:33:42.864Z" },
@@ -2139,7 +2139,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -2713,7 +2713,7 @@ numba = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bamnado", specifier = "==0.6.1" },
+    { name = "bamnado", specifier = ">=0.6.1,<1" },
     { name = "dask", specifier = "==2026.3.0" },
     { name = "dask-ml", specifier = ">=2025,<2027" },
     { name = "ipykernel", marker = "extra == 'example'", specifier = ">6.0.0,<7.4.0" },

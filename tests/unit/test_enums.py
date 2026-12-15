@@ -6,7 +6,7 @@ pytestmark = pytest.mark.unit
 import bamnado
 
 from quantnado.dataset.utils import AnchorPoint, FeatureType, ReductionMethod
-from quantnado.dataset.store_coverage import CoverageType, _copy_read_filter
+from quantnado.dataset.store_coverage import CoverageType, _copy_read_filter, _default_read_filter
 
 
 class TestFeatureType:
@@ -136,3 +136,10 @@ class TestAnchorPoint:
     def test_invalid_raises(self):
         with pytest.raises(ValueError):
             AnchorPoint("center")
+
+
+class TestDefaultReadFilter:
+    def test_default_keeps_proper_pairs_only(self):
+        # bamnado 0.9 changed ReadFilter()'s default to proper_pair=False;
+        # QuantNado keeps the 0.6 behaviour explicitly.
+        assert _default_read_filter().proper_pair is True

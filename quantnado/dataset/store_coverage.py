@@ -174,6 +174,15 @@ def _publish_staged_store(staged_store_path: Path, final_store_path: Path) -> No
 # ---------------------------------------------------------------------------
 
 
+def _default_read_filter() -> "bamnado.ReadFilter":
+    """Default filter, pinned to bamnado 0.6 behaviour (proper pairs only).
+
+    bamnado 0.9 changed ``ReadFilter()`` to default ``proper_pair=False``; set it
+    explicitly so stored coverage does not depend on the installed bamnado.
+    """
+    return bamnado.ReadFilter(proper_pair=True)
+
+
 def _copy_read_filter(rf: "bamnado.ReadFilter") -> "bamnado.ReadFilter":
     if hasattr(rf, "copy"):
         return rf.copy()
@@ -415,7 +424,7 @@ class BamStore(BaseStore):
             self.viewpoint_tag = viewpoint_tag
             self.sample_bam_map = sample_bam_map
             self.viewpoint_map = viewpoint_map
-            self.bam_filter = bam_filter or bamnado.ReadFilter()
+            self.bam_filter = bam_filter or _default_read_filter()
             if self.n_samples == 0:
                 raise ValueError("sample_names must not be empty")
             self.chunk_len = _resolve_chunk_len(self.chromsizes, self.store_path, chunk_len)
@@ -449,7 +458,7 @@ class BamStore(BaseStore):
         self.viewpoint_map = viewpoint_map
 
         if not bam_filter:
-            self.bam_filter = bamnado.ReadFilter()
+            self.bam_filter = _default_read_filter()
         else:
             self.bam_filter = bam_filter
 
@@ -512,11 +521,11 @@ class BamStore(BaseStore):
                 if unknown:
                     raise ValueError(f"Unknown sample names in bam_filter dict: {sorted(unknown)}")
                 return {
-                    s: self.bam_filter.get(s) if self.bam_filter.get(s) else bamnado.ReadFilter()
+                    s: self.bam_filter.get(s) if self.bam_filter.get(s) else _default_read_filter()
                     for s in self.sample_names
                 }
             case None:
-                return {s: bamnado.ReadFilter() for s in self.sample_names}
+                return {s: _default_read_filter() for s in self.sample_names}
 
     @property
     def coverage_type_map(self) -> dict[str, CoverageType]:
@@ -849,7 +858,7 @@ class BamStore(BaseStore):
         read_filter: bamnado.ReadFilter | None = None,
     ) -> tuple[float, np.ndarray, np.ndarray | None]:
         if not read_filter:
-            read_filter = bamnado.ReadFilter()
+            read_filter = _default_read_filter()
 
         if is_stranded:
             read_filter_fwd = _copy_read_filter(read_filter)
