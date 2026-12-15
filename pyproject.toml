@@ -19,7 +19,7 @@ license = "GPL-3.0-only"
 dynamic = ["version"]
 
 dependencies = [
-    "bamnado==0.6.1",
+    "bamnado>=0.6.1,<1",
     "dask-ml>=2025,<2027",
     "dask==2026.3.0",
     "loguru>=0.7",
